@@ -14,9 +14,22 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('email')->unique();
+            $table->string('telegram_username')->nullable();
+            $table->string('email')->nullable()->unique();
+            $table->string('phone')->nullable()->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('password')->unique();
+            $table->unsignedBigInteger('telegram_id')->unique();
+            $table->string('status')->default('active');
+            $table->string('plan')->default('free');
+            $table->string('role')->default('user');
+            $table->string('image')->nullable();
+            $table->string('cover_image')->nullable();
+            $table->dateTime('last_seen_at')->nullable();
+            $table->dateTime('banned_at')->nullable();
+            $table->text('banned_reason')->nullable();
+            $table->dateTime('deleted_at')->nullable();
+            $table->string('locale');
             $table->rememberToken();
             $table->timestamps();
         });
