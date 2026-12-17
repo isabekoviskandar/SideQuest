@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('email')->nullable()->unique();
             $table->string('phone')->nullable()->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password')->unique();
+            $table->string('password')->nullable();
             $table->unsignedBigInteger('telegram_id')->unique();
             $table->string('status')->default('active');
             $table->string('plan')->default('free');
@@ -29,7 +29,7 @@ return new class extends Migration
             $table->dateTime('banned_at')->nullable();
             $table->text('banned_reason')->nullable();
             $table->dateTime('deleted_at')->nullable();
-            $table->string('locale');
+            $table->string('locale')->default('uz');
             $table->rememberToken();
             $table->timestamps();
         });
