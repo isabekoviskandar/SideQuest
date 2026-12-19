@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -17,5 +18,13 @@ Route::prefix('v1')->group(function () {
     Route::prefix('auth')->group(function () {
         Route::post('login', [AuthController::class, 'login']);
         Route::post('register', [AuthController::class, 'register']);
+    });
+
+    Route::prefix('category')->group(function () {
+        Route::get('index', [CategoryController::class, 'index']);
+        Route::get('show/{id}', [CategoryController::class, 'show']);
+        Route::post('create', [CategoryController::class, 'create']);
+        Route::put('update/{id}', [CategoryController::class, 'update']);
+        Route::delete('delete/{id}', [CategoryController::class, 'delete']);
     });
 });
