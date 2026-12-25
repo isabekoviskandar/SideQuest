@@ -39,4 +39,9 @@ class QuestController extends Controller
     {
         return $this->service->delete($id);
     }
+
+    public function joinToquest($questId)
+    {
+        return $this->service->joinToquest($questId);
+    }
 }

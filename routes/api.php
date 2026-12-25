@@ -35,5 +35,6 @@ Route::prefix('v1')->group(function () {
         Route::post('create', [QuestController::class, 'create']);
         Route::put('update/{id}', [QuestController::class, 'update']);
         Route::delete('delete', [QuestController::class, 'delete']);
+        Route::post('join/{id}', [QuestController::class, 'joinToquest']);
     });
 });
